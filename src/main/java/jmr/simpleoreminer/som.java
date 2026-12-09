@@ -71,8 +71,8 @@ public class som implements ModInitializer {
         lastToggleAt.put(player.getUUID(), now);
         boolean newState = toggleEnabled(player);
         player.sendOverlayMessage(
-                newState ? Component.translatable("text.som.on")
-                        : Component.translatable("text.som.off")
+                newState ? Component.translatableWithFallback("text.som.on", "som on")
+                        : Component.translatableWithFallback("text.som.off", "som off")
         );
 
         return InteractionResult.PASS;
